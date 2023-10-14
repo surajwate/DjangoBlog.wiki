@@ -14,7 +14,7 @@ The `urls.py` file in the django_project is for the urls of your main project. T
 
 ## Views 
 
-Now, we will create views for the blog app. Views contain the functions that render the content on the website. For this, we have to edit the `blog/views.py` file.
+Next, we will create views for the blog app. Views contain the functions that render the content on the website. For this, we have to edit the `blog/views.py` file.
 
 ```python
 from django.shortcuts import render
@@ -26,10 +26,12 @@ def home(request):
 def about(request):
     return HttpResponse('<h1>Blog About</h1>')
 ```
+We are importing **HttpResponse** from `django.http` to render an HTML for the view function. There are other ways to render html, which we will implement later.
+
 
 ## URLs
 
-The `urls.py` file from django_project contain the URL configuration for the django_project. From here we can direct the urls to other apps of the project. In the following code we are directing the urls to our blog.
+The `urls.py` file from django_project contain the URL configuration for the django_project. From here we can direct the urls to other apps of the project. In the following code we are directing the urls to our blog. We are using `include` function from `django.urls` to reroute the `.../blog/` link to `blog.urls` file.
 
 ```python
 from django.contrib import admin
