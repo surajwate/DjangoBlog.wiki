@@ -3,7 +3,7 @@ I am building this project from the [tutorial](https://www.youtube.com/playlist?
 
 The topics covered are as follows:
 
-1. Getting Started
+1. [Getting Started](https://github.com/surajwate/DjangoBlog/wiki/Getting-Started)
 2. Applications and Routes
 3. Templates
 4. Admin Page
