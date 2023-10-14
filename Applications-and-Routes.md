@@ -1,5 +1,7 @@
 This section will add a blog app and route some URLs.
 
+## Blog app
+
 You can use the following command to add a blog app.
 
 ```cmd
