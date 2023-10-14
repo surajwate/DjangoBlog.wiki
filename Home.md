@@ -1,1 +1,17 @@
 Welcome to the DjangoBlog wiki!
+I am building this project from the [tutorial](https://www.youtube.com/playlist?list=PL-osiE80TeTtoQCKZ03TU5fNfx2UY6U4p) of Corey Schafer.
+
+The topics covered are as follows:
+
+1. Getting Started
+2. Applications and Routes
+3. Templates
+4. Admin Page
+5. Database and Migrations
+6. User Registration 
+7. Login and Logout System
+8. User Profile and Picture
+9. Update User Profile
+10. Create, Update, and Delete Posts
+11. Pagination
+12. Email and Password Reset
