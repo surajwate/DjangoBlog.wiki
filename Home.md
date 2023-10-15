@@ -8,7 +8,7 @@ The topics covered are as follows:
 3. Templates
 4. [Admin Page](https://github.com/surajwate/DjangoBlog/wiki/Admin-Page)
 5. [Database and Migrations](https://github.com/surajwate/DjangoBlog/wiki/Database-and-Migrations)
-6. User Registration 
+6. [User Registration](https://github.com/surajwate/DjangoBlog/wiki/User-Registration) 
 7. Login and Logout System
 8. User Profile and Picture
 9. Update User Profile
