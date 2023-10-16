@@ -8,7 +8,7 @@ python manage.py startapp users
 
 ## Validation
 
-We do the validation in users/view.py file. We import `UserCreationForm` to utilize inbuilt function to create form. The create a function register to render the form. In this else condition will be executed and render `users/register.html` when the request method is not `POST`. Then when we fill the form and post the form, it will create a save the form with creation of new user and display the flash message.
+We do the validation in `users/view.py` file. We import `UserCreationForm` to utilize inbuilt function to create form. The create a function register to render the form. In this else condition will be executed and render `users/register.html` when the request method is not `POST`. Then when we fill the form and post the form, it will create a save the form with creation of new user and display the flash message.
 
 ```python
 from django.shortcuts import render, redirect
@@ -63,3 +63,5 @@ class UserRegisterForm(UserCreationForm):
         model = User
         fields = ['username', 'email', 'password1', 'password2']
 ```
+
+And now we will use this form in our views function.
