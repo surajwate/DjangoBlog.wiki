@@ -65,3 +65,40 @@ class UserRegisterForm(UserCreationForm):
 ```
 
 And now we will use this form in our views function.
+
+
+## Styling form
+
+We will use crispy form to style the form.
+
+```cmd
+pip install crispy-bootstrap5
+```
+
+Edit the project setting file
+
+```python
+INSTALLED_APPS = (
+    ...
+    "crispy_forms",
+    "crispy_bootstrap5",
+    ...
+)
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+```
+
+Then we can implement this crispy in register.html
+
+```html
+{% extends "blog/base.html" %}
+{% load crispy_forms_tags %}
+
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Join Today</legend>
+                {{ form|crispy }}
+            </fieldset>
+
+```
