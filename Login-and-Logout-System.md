@@ -20,6 +20,8 @@ urlpatterns = [
 
 ## Templates
 
+### Login
+
 We will create a 'login.html' in users app
 
 ```html
@@ -54,7 +56,7 @@ Now when you login it will reroute to `http://localhost:8000/accounts/profile/`.
 LOGIN_REDIRECT_URL = 'blog-home'
 ```
 
-## Log Out
+### Log Out
 
 Create a logout template and route it to login if someone logout.
 
@@ -70,4 +72,41 @@ Create a logout template and route it to login if someone logout.
     </div>
 {% endblock content %}
 
+```
+
+### Profile
+
+Create a view in user app, create a template `profile.html`, register view in project urls and make a change in navigation bar of base template.
+
+```python
+def profile(request):
+    return render(request, 'users/profile.html')
+```
+
+```html
+{% extends "blog/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <h1>{{ user.username }}</h1>
+{% endblock content %}
+```
+
+```python
+urlpatterns = [
+    path('profile/', user_views.profile, name='profile'),
+]
+
+```
+
+```html
+        <div class="navbar-nav">
+            {% if user.is_authenticated %}
+                <a class="nav-item nav-link" href="{% url 'profile' %}">Profile</a>
+                <a class="nav-item nav-link" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
+                <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
 ```
