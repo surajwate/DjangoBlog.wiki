@@ -12,9 +12,20 @@ class Profile(models.Model):
         return f'{self.user.username} Profile'
 ```
 
-To use the images we will have to install `Pillow` package. And to make the changes of model in database we will have to run the migration.
+To use the images, we will have to install the `Pillow` package. To make the changes to the model in the database, we will have to run the migration and migrate the changes.
 
 ```cmd
 pip install Pillow
 python manage.py makemigrations
+python manage.py migrate
 ```
+
+After creating a model we have to register the model in `admin.py`.
+
+```python 
+from django.contrib import admin
+from .models import Profile
+
+admin.site.register(Profile)
+```
+
