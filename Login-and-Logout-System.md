@@ -110,3 +110,15 @@ urlpatterns = [
             {% endif %}
         </div>
 ```
+
+### Condition to view profile
+
+Display profile page only if user is login. To do this we have to use decorator which will use builtin function.
+
+```python
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def profile(request):
+    return render(request, 'users/profile.html')
+```
