@@ -1,0 +1,20 @@
+We will build a new profile model in users app and link it one-to-one with the `User` model. `CASCADE` means if a user is deleted a profile will also be deleted. But if a profile is deleted user won't get deleted.
+
+```python
+from django.db import models
+from django.contrib.auth.models import User
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    image = models.ImageField(default='default.jpg', upload_to='profile_pics')
+
+    def __str__(self):
+        return f'{self.user.username} Profile'
+```
+
+To use the images we will have to install `Pillow` package. And to make the changes of model in database we will have to run the migration.
+
+```cmd
+pip install Pillow
+python manage.py makemigrations
+```
