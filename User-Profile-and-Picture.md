@@ -35,3 +35,7 @@ Add the following code to the `settings.py` file.
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 ```
+
+Check the link to understand how to handle static files when in development. While deploying we have to make some changes.
+https://docs.djangoproject.com/en/4.2/howto/static-files/#serving-files-uploaded-by-a-user-during-development
+
