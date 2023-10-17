@@ -20,7 +20,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-After creating a model we have to register the model in `admin.py`.
+After creating a model, we have to register the model in `admin.py`.
 
 ```python 
 from django.contrib import admin
@@ -29,3 +29,9 @@ from .models import Profile
 admin.site.register(Profile)
 ```
 
+Add the following code to the `settings.py` file.
+
+```python
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = '/media/'
+```
