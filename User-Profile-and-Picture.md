@@ -39,3 +39,28 @@ MEDIA_URL = '/media/'
 Check the link to understand how to handle static files when in development. While deploying we have to make some changes.
 https://docs.djangoproject.com/en/4.2/howto/static-files/#serving-files-uploaded-by-a-user-during-development
 
+While in documentation the code to edit `urls.py` is as follows:
+
+```python
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    # ... the rest of your URLconf goes here ...
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
+We have made some changes to take extra precaution and added setting to list only when we are in debug mode. So following is the updates code.
+
+```python
+from django.conf import settings
+# ... rest of the imports
+
+urlpatterns = [
+    # ... the rest of your URLconf goes here ...
+]
+
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
