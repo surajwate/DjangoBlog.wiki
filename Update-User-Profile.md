@@ -94,3 +94,66 @@ Now, we have to update the templates to incorporate those changes and load both 
 {% endblock content %}
 
 ```
+
+## Prepopulate the fields with existing values
+
+We have made some changes in the profile function of the `views.py` file. 
+
+```python
+@login_required
+def profile(request):
+    if request.method == 'POST':  # if the form is submitted
+        u_form = UserUpdateForm(request.POST, instance=request.user) 
+        p_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
+
+        if u_form.is_valid() and p_form.is_valid():
+            u_form.save()
+            p_form.save()
+
+            messages.success(request, f'Your account has been updates')
+            return redirect('profile')
+
+    else:
+        u_form = UserUpdateForm(instance=request.user)
+        p_form = ProfileUpdateForm(instance=request.user.profile)
+    
+
+    context = {
+        'u_form': u_form,
+        'p_form': p_form
+    }
+    return render(request, 'users/profile.html', context)
+```
+
+Now if profile function is passed POST request, the instances will be updated.
+
+
+## Resizing Image
+
+To resize the image of profile pic we have to override the save function of parent class in `models.py` file. We have updated a save function in the file. We have used pillow package to manipulate the image. There are other efficient ways to work with photos if application is very large.
+
+```python
+from django.db import models
+from django.contrib.auth.models import User
+from PIL import Image
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    image = models.ImageField(default='default.jpg', upload_to='profile_pics')
+
+    def __str__(self):
+        return f'{self.user.username} Profile'
+    
+    def save(self):  # overriding the save method of the parent class
+        super().save()
+
+        img = Image.open(self.image.path)  # opens the image of the current instance
+
+        if img.height > 300 or img.width > 300:  # if the image is larger than 300x300
+            output_size = (300, 300)
+            img.thumbnail(output_size)  # resize the image
+            img.save(self.image.path)
+```
+
+
+
