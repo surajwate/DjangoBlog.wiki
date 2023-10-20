@@ -84,3 +84,16 @@ For this view we will create a new template. The naming convention for the Djang
 
 ```
 We have used the context variable `object`, the standard Django convention. 
+
+
+
+## Create
+
+To create a new post, we will add `PostCreateView` in `views.py`.
+
+```python
+class PostCreateView(CreateView):
+    model = Post
+    fields = ['title', 'content']
+```
+This view will pass the context as a form since it will display the page to get the content from the user.
