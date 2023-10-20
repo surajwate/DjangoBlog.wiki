@@ -95,5 +95,54 @@ To create a new post, we will add `PostCreateView` in `views.py`.
 class PostCreateView(CreateView):
     model = Post
     fields = ['title', 'content']
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
 ```
-This view will pass the context as a form since it will display the page to get the content from the user.
+We have added the form_valid function by overriding the parent form_valid class to add the author to the model.
+
+Create view will pass the context as a form since it will display the page to get the content from the user. Therefore, according to the naming convention of Django, which is `<app>/<model>_<viewtype>.html`. We will name our template `post_form.html`.
+
+```html
+{% extends "blog/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <div class="content-section">
+        <form action="" method="post">
+            {% csrf_token %}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Blog Post</legend>
+                {{ form|crispy }}
+            </fieldset>
+            <div class="form-group">
+                <button class="btn btn-outline-info" type="submit">Post</button>
+            </div>
+        </form>
+    </div>
+{% endblock content %}
+
+```
+
+Till this point the post will be created by the form, but there will be a routing issue. To solve this we will have to add get_absolute_url to the model so that model can understand where to route the user after creating a new post. For that we will add function to the model.
+
+```python
+from django.db import models
+from django.utils import timezone
+from django.contrib.auth.models import User
+from django.urls import reverse
+
+class Post(models.Model):
+    title = models.CharField(max_length=100)
+    content = models.TextField()
+    date_posted = models.DateTimeField(default=timezone.now)
+    author = models.ForeignKey(User, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.title
+    
+    # This method will return the url as a string
+    def get_absolute_url(self):
+        return reverse('post-detail', kwargs={'pk': self.pk})
+```
