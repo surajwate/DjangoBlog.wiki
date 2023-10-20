@@ -63,3 +63,24 @@ pk is primary key. It is the naming convention of the django. And we declared it
 #### Template
 
 For this view we will create a new template. The naming convention for the Django class-based view template is `<app>/<model>_<viewtype>.html`. So we have the app name blog, model name post and our view type is detail. So we will create a template `post_detail.html`.
+
+```html
+{% extends "blog/base.html" %}
+{% block content %}
+
+    <article class="media content-section">
+        <img class="rounded-circle article-img" src="{{ object.author.profile.image.url }}">
+        <div class="media-body">
+            <div class="article-metadata">
+                <a class="mr-2" href="#">{{ object.author }}</a>
+                <small class="text-muted">{{ object.date_posted|date:"F d, Y" }}</small>
+            </div>
+        <h2 class="article-title">{{ object.title }}</h2>
+        <p class="article-content">{{ object.content }}</p>
+        </div>
+    </article>
+
+{% endblock content %}
+
+```
+We have used the context variable `object`, the standard Django convention. 
