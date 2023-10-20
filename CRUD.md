@@ -3,6 +3,8 @@
 
 ## Class Based View
 
+### List View
+
 We are going to finish this task by using a class-based view. For this we have to create a new class based view in `views.py` of blog app.
 
 ```python
@@ -34,4 +36,30 @@ urlpatterns = [
 ]
 ```
 
+### Detail View
 
+We will create a new detail view in the `views.py` file to display individual posts.
+
+```python
+class PostDetailView(DetailView):
+    model = Post
+```
+
+And to route this view, we will add this view to `urls.py`
+
+```python
+from django.urls import path
+from .views import PostListView, PostDetailView
+from . import views
+
+urlpatterns = [
+    path('', PostListView.as_view(), name='blog-home'),
+    path('post/<int:pk>/', PostDetailView.as_view(), name='post-detail'),
+    path('about/', views.about, name='blog-about'),
+]
+```
+pk is primary key. It is the naming convention of the django. And we declared it int, so the route will accept only the integer value to this variable.
+
+#### Template
+
+For this view we will create a new template. The naming convention for the Django class-based view template is `<app>/<model>_<viewtype>.html`. So we have the app name blog, model name post and our view type is detail. So we will create a template `post_detail.html`.
