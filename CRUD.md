@@ -160,3 +160,25 @@ class PostCreateView(LoginRequiredMixin, CreateView):
         form.instance.author = self.request.user
         return super().form_valid(form)
 ```
+
+## Update
+
+To update the post we will add new update view.
+
+```python
+class PostUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Post
+    fields = ['title', 'content']
+
+    # This method will ensure that only the author of a post can update it
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+    
+    def test_func(self) -> bool | None:
+        # return super().test_func() and self.request.user == self.get_object().author
+        post = self.get_object()
+        if self.request.user == post.author:
+            return True
+        return False
+```
