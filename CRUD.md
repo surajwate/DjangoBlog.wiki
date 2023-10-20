@@ -146,3 +146,17 @@ class Post(models.Model):
     def get_absolute_url(self):
         return reverse('post-detail', kwargs={'pk': self.pk})
 ```
+
+To create a new post a user must login. In the function based view we can add decorator. But in class based view we use mixin instead. To apply this we will have to update the PostCreateView.
+
+```python
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class PostCreateView(LoginRequiredMixin, CreateView):
+    model = Post
+    fields = ['title', 'content']
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+```
