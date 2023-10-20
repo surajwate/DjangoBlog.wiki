@@ -12,6 +12,6 @@ The topics covered are as follows:
 7. [Login and Logout System](https://github.com/surajwate/DjangoBlog/wiki/Login-and-Logout-System)
 8. [User Profile and Picture](https://github.com/surajwate/DjangoBlog/wiki/User-Profile-and-Picture)
 9. [Update User Profile](https://github.com/surajwate/DjangoBlog/wiki/Update-User-Profile)
-10. Create, Update, and Delete Posts
+10. [Create, Update, and Delete Posts]
 11. Pagination
 12. Email and Password Reset
